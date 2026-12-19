@@ -1,0 +1,43 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Semalume org-default Renovate preset: extends riboseinc/renovate-config and registers the ecosystem managers used by the fleet. Proposals only — no auto-merge or version-bump powers.",
+  "extends": [
+    "github>riboseinc/renovate-config"
+  ],
+  "automerge": false,
+  "enabledManagers": [
+    "cargo",
+    "bundler",
+    "pip_requirements",
+    "pep621",
+    "npm",
+    "github-actions"
+  ],
+  "packageRules": [
+    {
+      "description": "Rust/Cargo dependencies (semalume-rs, semalume-codegen, runtime extensions)",
+      "matchManagers": ["cargo"],
+      "groupName": "rust dependencies"
+    },
+    {
+      "description": "Ruby/Bundler dependencies (semalume-ruby, docs, grammars)",
+      "matchManagers": ["bundler"],
+      "groupName": "ruby dependencies"
+    },
+    {
+      "description": "Python dependencies (semalume-python)",
+      "matchManagers": ["pip_requirements", "pep621"],
+      "groupName": "python dependencies"
+    },
+    {
+      "description": "npm/TypeScript dependencies (semalume-ts, themes, website)",
+      "matchManagers": ["npm"],
+      "groupName": "npm dependencies"
+    },
+    {
+      "description": "GitHub Actions",
+      "matchManagers": ["github-actions"],
+      "groupName": "github actions"
+    }
+  ]
+}

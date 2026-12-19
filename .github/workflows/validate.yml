@@ -1,0 +1,30 @@
+name: validate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate default.json
+        run: |
+          python3 - <<'PY'
+          import json, sys
+          data = json.load(open("default.json"))
+          assert isinstance(data, dict), "default.json must be a JSON object"
+          assert data.get("$schema"), "missing $schema"
+          assert data.get("extends"), "missing extends"
+          assert isinstance(data.get("enabledManagers"), list) and data["enabledManagers"], "missing enabledManagers"
+          assert data.get("automerge") is False, "automerge must stay false"
+          print("default.json OK:", len(data.get("enabledManagers", [])), "managers")
+          PY
