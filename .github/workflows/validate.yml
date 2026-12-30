@@ -26,5 +26,8 @@ jobs:
           assert data.get("extends"), "missing extends"
           assert isinstance(data.get("enabledManagers"), list) and data["enabledManagers"], "missing enabledManagers"
           assert data.get("automerge") is False, "automerge must stay false"
+          action_rules = [r for r in data.get("packageRules", []) if r.get("matchManagers") == ["github-actions"]]
+          assert action_rules and action_rules[0].get("pinDigests") is True, "github-actions rule must pin digests"
+          assert "!ruby/setup-ruby" in action_rules[0].get("matchPackageNames", []), "ruby/setup-ruby must stay unpinned"
           print("default.json OK:", len(data.get("enabledManagers", [])), "managers")
           PY
