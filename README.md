@@ -26,6 +26,7 @@ merged after the preset.
 - `enabledManagers`: `cargo`, `bundler`, `pip_requirements`, `pep621`,
   `npm`, `github-actions`.
 - one grouped `packageRules` entry per ecosystem (clean grouped update PRs).
+- GitHub Actions are pinned to immutable commit SHAs (with the version tag kept as a comment) except `ruby/setup-ruby`, which stays on the owner-preferred `v1` tag.
 - `automerge: false`: Renovate opens proposals only. Merging — and every
   version/release decision — stays with the repository owners. No auto-merge
   or version-bump powers are configured here.
